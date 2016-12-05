@@ -11,3 +11,5 @@
 5. If everything is OK job is added to the job sheet here (link)
 
 6. Once complete, you will receive an email. 
+
+![img](https://github.com/MRCIEU/BiobankGWAS/blob/master/img/GWAS_pipe.png)
