@@ -2,9 +2,7 @@
 
 1. Check previously submitted phenotypes here (link)
 
-2. Prepare your phenotype 
-
-* For an example see here.
+2. Prepare your phenotype (see example)
 
 3. Submit phenotype file, script that generated it and extra information to google form (link) or sheet (link)
 
