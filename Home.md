@@ -1,9 +1,9 @@
 ### Job submission
 
-1) Check the submission sheet to see if your phenotype of interest has already been run  
-2) If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF   
-3) Add phenotype files, covariate files and scripts to input directory created above
-4) Fill in the form or edit the sheet using the file names used above. If filling in the sheet, all fields in green and orange are required, don't edit the final four red fields.
+**1)** Check the submission sheet to see if your phenotype of interest has already been run  
+**2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF   
+**3)** Add phenotype files, covariate files and scripts to input directory created above  
+**4)** Fill in the form or edit the sheet using the file names used above. If filling in the sheet, all fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
 * **Username** - Your University user name
@@ -18,7 +18,7 @@
 * **Quantitative covariates** - The column(s) to be used for the quantitative covariates (comma separated)
 * **Job status** - Set to 'Hold' to hold the job back from submission, or 'Run' to run it.  
 
-5) Check the status of the job and wait for details
+**5)** Check the status of the job and wait for details
 
 ### Phenotype files
 
