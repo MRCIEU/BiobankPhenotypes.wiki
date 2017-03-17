@@ -19,7 +19,7 @@
 * **Quantitative covariates** - The column(s) to be used for the quantitative covariates (comma separated)
 * **Job status** - Set to 'Hold' to hold the job back from submission, or 'Run' to run it.  
 
-**5)** Check the status of the job and wait for details
+**6)** Check the status of the job and wait for details
 
 ### Phenotype files
 
