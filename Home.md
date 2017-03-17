@@ -2,8 +2,9 @@
 
 **1)** Check the submission sheet to see if your phenotype of interest has already been run  
 **2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF   
-**3)** Add phenotype files, covariate files and scripts to input directory created above  
-**4)** Fill in the form, or edit the sheet directly, using the file names from 3). If filling in the sheet, all fields in green and orange are required, don't edit the final four red fields.
+**3)** Add phenotype files, covariate files and scripts to input directory created above.
+**4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```   
+**5)** Fill in the form, or edit the sheet directly, using the file names from 3). If filling in the sheet, all fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
 * **Username** - Your University user name
