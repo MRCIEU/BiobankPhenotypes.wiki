@@ -9,8 +9,10 @@
 * **Name** - Your name
 * **Username** - Your University user name
 * **Email** - The email address you want alerts to be sent to
+* **Method** - BOLT-LMM or PLINK
 * **Phenotype** name - A unique identify for the phenotype. This will be used to create a folder for the output.
 * **Phenotype description** - A description of the phenotype; how it was created, what is the aim...
+* **Biobank column ID(s)** - The Biobank column IDs used to create the phenotype
 * **Phenotype file** - The phenotype file containing the phenotype data (see below for details)
 * **Phenotype file generation script** - The script used to generate the phenotype and covariate files
 * **Phenotype column name** - The column to be used for the phenotype data
