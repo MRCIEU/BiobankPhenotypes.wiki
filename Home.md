@@ -7,18 +7,21 @@
 **5)** Fill in the form, or edit the sheet directly, using the file names from 3). If filling in the sheet, all fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
+* **Location** - A unique name that matches that in the config file of the pipeline
 * **Username** - Your University user name
 * **Email** - The email address you want alerts to be sent to
 * **Method** - BOLT-LMM or PLINK
-* **Phenotype** name - A unique identify for the phenotype. This will be used to create a folder for the output.
+* **Model** - For PLINK only (linear or logistic)
+* **Phenotype name** - A unique identify for the phenotype. This will be used to create a folder for the output.
 * **Phenotype description** - A description of the phenotype; how it was created, what is the aim...
-* **Biobank column ID(s)** - The Biobank column IDs used to create the phenotype
+* **Biobank column ID(s)** - The Biobank column IDs used to create the phenotype (optional)
 * **Phenotype file** - The phenotype file containing the phenotype data (see below for details)
 * **Phenotype file generation script** - The script used to generate the phenotype and covariate files
 * **Phenotype column name** - The column to be used for the phenotype data
 * **Covariates file** - The file to be used for the covariates data (can be the same as the phenotype file)
 * **Categorical covariates** - The column(s) to be used for the categorical covariates (comma separated)
 * **Quantitative covariates** - The column(s) to be used for the quantitative covariates (comma separated)
+* **Job status** - Set to 'Hold' to hold the job back from submission, or 'Run' to run it.  
 * **Job status** - Set to 'Hold' to hold the job back from submission, or 'Run' to run it.  
 
 **6)** Check the status of the job and wait for details
