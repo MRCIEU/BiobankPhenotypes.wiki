@@ -5,7 +5,7 @@
 **3)** Add phenotype files, covariate files and scripts to input directory created above.  
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
 **5)** Check if phenotype has been copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
-**6)** Fill in the form, or edit the sheet directly, using the file names from 3). If filling in the sheet, all fields in green and orange are required, don't edit the final four red fields.
+**6)** Fill in the form, or edit the sheet directly, using the file names from 3). If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
 * **Location** - A unique name that matches that in the config file of the pipeline
