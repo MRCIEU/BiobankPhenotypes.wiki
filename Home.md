@@ -1,7 +1,7 @@
 ### Job submission
 
 **1)** Check the [submission sheet](https://docs.google.com/spreadsheets/d/1_yZ4Xkj34-y_t1DhPHWXNeLQlx_nc0dqRH_GWufGKQc/edit#gid=837168665) to see if your phenotype of interest has already been run  
-**2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF   
+**2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF and he will make you a directory   
 **3)** Add phenotype files, covariate files and scripts to input directory created above.  
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
 **5)** Check if phenotype has been copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
