@@ -2,10 +2,10 @@
 
 **1)** Check the [submission sheet](https://docs.google.com/spreadsheets/d/1_yZ4Xkj34-y_t1DhPHWXNeLQlx_nc0dqRH_GWufGKQc/edit#gid=837168665) to see if your phenotype of interest has already been run  
 **2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF and he will make you a directory   
-**3)** Add phenotype files, covariate files and scripts to input directory created above.  
+**3)** Add phenotype files, covariate files and scripts to input directory created above. We are providing standard covariate files, you need either move these into your input directory as they are or modify as you would like. For bolt-lmm we are giving sex and chip; for plink sex, chip and the first 10 pcas.
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
-**5)** Check if phenotype has been copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
-**6)** Fill in the form, or edit the sheet directly, using the file names from 3). If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
+**5)** Email Chris and ask for your data to be copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
+**6)** Fill in the submission sheet with one row per phenotype, using the file names from 3). If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
 * **Location** - A unique name that matches that in the config file of the pipeline
