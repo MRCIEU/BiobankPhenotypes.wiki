@@ -1,14 +1,21 @@
+###IEU UKBiobank GWAS pipeline
+The IEU UK Biobank GWAS pipeline has been optimized to perform GWAS on the imputed genetic dataset of the full 500 000 from UK Biobank quickly and efficiently. The imputed data has been QC-ed appropriately for the correct samples and SNPs to be included in the GWAS (please see document below for QC procedures. This pipeline offers the options of performing your GWAS of your trait of interest using either PLINK or BOLT-LMM. 
+
+[BOLT-LMM](https://data.broadinstitute.org/alkesgroup/BOLT-LMM/) takes advantage of a linear mixed model in order to account for population stratification therefore allowing a wider range of individuals to be included in terms of relatedness and ancestry.
+
+All that is required to use this pipeline that the user supplies a phenotype file with their phenotype of interest, the script used to generate this file and a covariate file and the script used to (see below).
+
 ### Job submission
 
-**1)** Check the [submission sheet](https://docs.google.com/spreadsheets/d/1_yZ4Xkj34-y_t1DhPHWXNeLQlx_nc0dqRH_GWufGKQc/edit#gid=837168665) to see if your phenotype of interest has already been run  
-**2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to get added to the GWAS project on RDSF and he will make you a directory   
-**3)** Add phenotype files, covariate file and scripts to input directory created above. We are providing standard covariate files, you need to either to copy these into your input directory as they are or modify as you would like. For bolt-lmm we are giving sex and chip; for plink sex, chip and the first 10 pcas.
+**1)** Check the [submission sheet](https://docs.google.com/spreadsheets/d/1_yZ4Xkj34-y_t1DhPHWXNeLQlx_nc0dqRH_GWufGKQc/edit#gid=837168665) to see if your phenotype of interest has already been run.  
+**2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to be added to the GWAS project on RDSF within which he will make you a directory.   
+**3)** Add phenotype files, covariate file and scripts to input directory created above. We are providing standard covariate files, you need to copy these into your input directory adding any additional covariates that you would like to. See below for more details. 
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
 **5)** Email Chris and ask for your data to be copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
-**6)** Once Chris has moved the data, fill in the submission sheet with one row per phenotype, using the file names from 3). If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
+**6)** Once Chris has told you that he has moved the data, fill in the submission sheet with one row per phenotype, using the file names that are now in your input folder. If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
-* **Location** - A unique name that matches that in the config file of the pipeline
+* **Location** - A unique name that matches that in the config file of the pipeline (don't worry too much about this).
 * **Username** - Your University user name
 * **Email** - The email address you want alerts to be sent to
 * **Method** - BOLT-LMM or PLINK
@@ -23,15 +30,13 @@
 * **Categorical covariates** - The column(s) to be used for the categorical covariates (comma separated)
 * **Quantitative covariates** - The column(s) to be used for the quantitative covariates (comma separated)
 * **Job status** - Set to 'Hold' to hold the job back from submission, or 'Run' to run it.  
-* **Job status** - Set to 'Hold' to hold the job back from submission, or 'Run' to run it.  
+  
 
-**7)** Check the status of the job on the sheet and wait for details
+**7)** Check the status of the job on the sheet and wait for details. An email will also be sent to Chris Raistrick and he will copy your results back to your directory on RDSF.
 
 ### Phenotype files
 
-https://data.broadinstitute.org/alkesgroup/BOLT-LMM/#x1-270005.2
-
-* Space delimited text files 
+* Space delimited text files (Columns should be separated by spaces).
 * The first two columns must be FID and IID (the PLINK identifiers of an individual).
 ```
 FID IID phenotype1 covariate1 covariate2
@@ -39,11 +44,15 @@ FID IID phenotype1 covariate1 covariate2
 234567 234567 20 2 1
 345678 345678 50 3 NA
 ```
-* Any number of columns may follow.
-* Columns should be separated by spaces.
+* Any number of columns may follow and values in the column should be numeric.
+* Case/control phenotypes are expected to be encoded as 1=unaffected (control), 2=affected (case).
+
+https://data.broadinstitute.org/alkesgroup/BOLT-LMM/#x1-270005.2
 
 ### Covariate files
 
-https://data.broadinstitute.org/alkesgroup/BOLT-LMM/#x1-280005.3
+As standard covariates, for bolt-lmm we are providing sex and chip; for plink sex, chip and the first 10 pcas. 
+If you would like to add in additional covariates to this files then please note that these covariate files have the IDs from of the 8786 application. The linker file provided with your original application (previously used to link to the 150,000 genetic release) will link all your phenotype ids to the 500,000 release. Please supply the covariate files with these IDs.
 
-* Same format as the phenotype file described above. Can be same file.
+* Same format as the phenotype file described above. 
+
