@@ -1,4 +1,4 @@
-###IEU UKBiobank GWAS pipeline
+### IEU UKBiobank GWAS pipeline
 The IEU UK Biobank GWAS pipeline has been optimized to perform GWAS on the imputed genetic dataset of the full 500 000 from UK Biobank quickly and efficiently. The imputed data has been QC-ed appropriately for the correct samples and SNPs to be included in the GWAS (please see document below for QC procedures. This pipeline offers the options of performing your GWAS of your trait of interest using either PLINK or BOLT-LMM. 
 
 [BOLT-LMM](https://data.broadinstitute.org/alkesgroup/BOLT-LMM/) takes advantage of a linear mixed model in order to account for population stratification therefore allowing a wider range of individuals to be included in terms of relatedness and ancestry.
