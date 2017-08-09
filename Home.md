@@ -59,7 +59,7 @@ If you would like to add in additional covariates to this files then please note
 ### BOLT-LMM binary trait analysis
 BOLT-LMM performs a linear regression and therefore the output betas will need to be transformed to obtain log odds ratios using the following formula:
 
-logOR = beta_bolt/(mu*(1-mu)) with being mu=case/control ratio.
+logOR = beta_bolt/(mu*(1-mu)) with being mu=case/control proportion.
 
 And then adjusting the standard error standard errors using the same method: se_bolt/(mu*(1-mu)).
  
