@@ -1,15 +1,15 @@
 ### IEU UKBiobank GWAS pipeline
-The IEU UK Biobank GWAS pipeline has been optimized to perform GWAS on the imputed genetic dataset of the full 500 000 from UK Biobank quickly and efficiently. The imputed data has been QC-ed appropriately for the correct samples and SNPs to be included in the GWAS (please see document below for QC procedures. This pipeline offers the options of performing your GWAS of your trait of interest using either PLINK or BOLT-LMM. 
+The IEU UK Biobank GWAS pipeline has been optimized to perform GWAS on the imputed genetic dataset of the full 500 000 from UK Biobank quickly and efficiently. The imputed data has been QC-ed appropriately for the correct samples and SNPs to be included in the GWAS - please see documentation associated the pipeline (in  ```/docs```) for exact and up-to-date QC procedures. This pipeline offers the options of performing your GWAS of your trait of interest using either PLINK or BOLT-LMM. 
 
-[BOLT-LMM](https://data.broadinstitute.org/alkesgroup/BOLT-LMM/) takes advantage of a linear mixed model in order to account for population stratification therefore allowing a wider range of individuals to be included in terms of relatedness and ancestry. PLINK allows for an anaylsis perfored in a homogeneous and unrelated population.
+[BOLT-LMM](https://data.broadinstitute.org/alkesgroup/BOLT-LMM/) takes advantage of a linear mixed model in order to account for population stratification therefore allowing a wider range of individuals to be included in terms of relatedness and ancestry. PLINK allows for an anaylsis to be performed in a homogeneous and unrelated population.
 
-All that is required to use this pipeline that the user supplies a phenotype file with their phenotype of interest, the script used to generate this file and a covariate file and the script used to (see below).
+All that is required to use this pipeline is for the user to supply a phenotype file with their phenotype of interest, a covariate file and a the script used to generate these files (see below for detailed instructions).
 
 ### Job submission
 
 **1)** Check the [submission sheet](https://docs.google.com/spreadsheets/d/1_yZ4Xkj34-y_t1DhPHWXNeLQlx_nc0dqRH_GWufGKQc/edit#gid=837168665) to see if your phenotype of interest has already been run.  
 **2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to be added to the GWAS project on RDSF within which he will make you a directory.   
-**3)** Add phenotype files, covariate file and scripts to input directory created above. We are providing standard covariate files, you need to copy these into your input directory adding any additional covariates that you would like to. See below for more details. 
+**3)** Add phenotype files, covariate file and scripts to input directory created above. We are providing standard covariate files. You need to copy these into your input directory adding any additional covariates that you would like in the analysis.  See below for more details. 
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
 **5)** Email Chris and ask for your data to be copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
 **6)** Once Chris has told you that he has moved the data, fill in the submission sheet with one row per phenotype, using the file names that are now in your input folder. If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
@@ -34,7 +34,11 @@ All that is required to use this pipeline that the user supplies a phenotype fil
 
 **7)** Check the status of the job on the sheet and wait for details. An email will also be sent to Chris Raistrick and he will copy your results back to your directory on RDSF.
 
+**_PLEASE NOTE_** - as soon as you click run and the jobs are submitted to the queue, pressing hold or deleting the fields in red **_will not_** cancel the GWAS on BlueCrystal. The 22 jobs for each chromosome will still be running. In the event of needing to cancel the GWAS please contact Ruth Mitchell or Tom Gaunt. 
+
 ### Phenotype files
+
+*Both the phenotype and covariate files need to have the genetic ids (from the 8786 application). The linker file provided with your original application (previously used to link to the 150,000 genetic release) will link all your phenotype ids to the 500,000 release.*
 
 * Space delimited text files (Columns should be separated by spaces).
 * The first two columns must be FID and IID (the PLINK identifiers of an individual).
@@ -51,16 +55,16 @@ https://data.broadinstitute.org/alkesgroup/BOLT-LMM/#x1-270005.2
 
 ### Covariate files
 
-As standard covariates, for bolt-lmm we are providing sex and chip; for plink sex, chip and the first 10 pcas. 
-If you would like to add in additional covariates to this files then please note that these covariate files have the IDs from of the 8786 application. The linker file provided with your original application (previously used to link to the 150,000 genetic release) will link all your phenotype ids to the 500,000 release. Please supply the covariate files with these IDs.
+*The covariates file provided has the genetic ids of the 8786 application. Please be aware of this if adding additional covariates and supply the the phenotype and covariates file will the genetic ids.*
 
-* Same format as the phenotype file described above. 
+This is in the same format as the phenotype file described above.As standard covariates, for BOLT-LMM, we are providing sex and chip; for PLINK, sex, chip and the first 10 pcas. 
+
 
 ### BOLT-LMM binary trait analysis
 BOLT-LMM performs a linear regression and therefore the output betas will need to be transformed to obtain log odds ratios using the following formula:
 
 logOR = beta_bolt/(mu*(1-mu)) with being mu=case/control proportion.
 
-And then adjusting the standard error standard errors using the same method: se_bolt/(mu*(1-mu)).
+The standard errors are adjusted using the same method: se_bolt/(mu*(1-mu))
  
 
