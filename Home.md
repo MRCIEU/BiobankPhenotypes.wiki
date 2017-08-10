@@ -12,7 +12,7 @@ All that is required to use this pipeline is for the user to supply a phenotype 
 **3)** Add phenotype files, covariate file and scripts to input directory created above. We are providing standard covariate files. You need to copy these into your input directory adding any additional covariates that you would like in the analysis.  See below for more details. 
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
 **5)** Email Chris and ask for your data to be copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
-**6)** Once Chris has told you that he has moved the data, fill in the submission sheet with one row per phenotype, using the file names that are now in your input folder. If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
+**6)** Once Chris has told you that he has moved the data (and only then!), fill in the submission sheet with one row per phenotype, using the file names that are now in your input folder. If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
 * **Location** - A unique name that matches that in the config file of the pipeline (don't worry too much about this).
