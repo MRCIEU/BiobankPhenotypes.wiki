@@ -59,6 +59,8 @@ https://data.broadinstitute.org/alkesgroup/BOLT-LMM/#x1-270005.2
 
 This is in the same format as the phenotype file described above.As standard covariates, for BOLT-LMM, we are providing sex and chip; for PLINK, sex, chip and the first 10 pcas. 
 
+We recommend including the genotyping array ('chip') as a covariate as there is evidence of differential array effect on markers scattered across the genome. If your outcome is casually associated with lung function and smoking behaviour, we recommended performing the analysis with and wihtout genotyping array as a covariate. Please see UK Biobank [supplementary documentation](http://www.biorxiv.org/content/biorxiv/suppl/2017/07/20/166298.DC1/166298-1.pdf) (S2.3.3) for more details.
+
 
 ### BOLT-LMM binary trait analysis
 BOLT-LMM performs a linear regression and therefore the output betas will need to be transformed to obtain log odds ratios using the following formula:
