@@ -67,8 +67,14 @@ We recommend including the genotyping array ('chip') as a covariate as there is 
 ### BOLT-LMM binary trait analysis
 BOLT-LMM performs a linear regression and therefore the output betas will need to be transformed to obtain log odds ratios using the following formula:
 
-logOR = beta_bolt/(mu*(1-mu)) with being mu=case/control proportion.
+**Edit 1/12/2017** Previously the formula for mu was not correct. It has been corrected now
 
-The standard errors are adjusted using the same method: se_bolt/(mu*(1-mu))
+```
+logOR = beta_bolt/(mu*(1-mu))
+```
+
+with `mu` being the prevalence, `mu=case/(case+control)`.
+
+The standard errors are adjusted using the same method: `se_bolt/(mu*(1-mu))`
  
 
