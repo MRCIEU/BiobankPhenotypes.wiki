@@ -25,8 +25,8 @@ All that is required to use this pipeline is for the user to supply a phenotype 
 * **Phenotype name** - A unique identify for the phenotype. This will be used to create a folder for the output.
 * **Phenotype description** - A description of the phenotype; how it was created, what is the aim...
 * **Biobank column ID(s)** - The Biobank column IDs used to create the phenotype (optional)
-* **Phenotype file** - The phenotype file containing the phenotype data (see below for details)
-* **Phenotype file generation script** - The script used to generate the phenotype and covariate files
+* **Phenotype file** - The phenotype file containing the phenotype data, no spaces please. (see below for details)
+* **Phenotype file generation script** - The script used to generate the phenotype and covariate files, no spaces please.
 * **Phenotype column name** - The column to be used for the phenotype data
 * **Covariates file** - The file to be used for the covariates data (can be the same as the phenotype file but then you must specify the covariates)
 * **Categorical covariates** - The column(s) to be used for the categorical covariates (comma separated)
