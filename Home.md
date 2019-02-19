@@ -1,20 +1,23 @@
-### IEU UK Biobank GWAS pipeline
-The IEU UK Biobank GWAS pipeline has been optimized to perform GWAS on the imputed genetic dataset of the full 500 000 from UK Biobank quickly and efficiently. The imputed data has been QC-ed appropriately for the correct samples and SNPs to be included in the GWAS*. This pipeline offers the options of performing your GWAS of your trait of interest using either PLINK or BOLT-LMM. 
+The MRC-IEU UK Biobank genome wide association study (GWAS) pipeline has been optimized to perform GWAS on the imputed genetic dataset of the full 500 000 from UK Biobank quickly, efficiently and in a standardized manner. The imputed data has been quality controlled* for the appropriate samples and SNPs to be included in the GWAS as detailed in this document. This pipeline offers the options of performing your GWAS of your trait of interest using either PLINK or BOLT-LMM software.
 
-\* Please see documentation associated the pipeline (in  ```/docs```) for exact and up-to-date QC procedures.
+\* Full details are here: https://data.bris.ac.uk/data/dataset/1ovaau5sxunp2cv8rcy88688v. Please also see documentation associated the pipeline (in  ```/docs```) for exact and up-to-date QC procedures.
 
-[BOLT-LMM](https://data.broadinstitute.org/alkesgroup/BOLT-LMM/) takes advantage of a linear mixed model in order to account for population stratification therefore allowing a wider range of individuals to be included in terms of relatedness and ancestry. PLINK allows for an anaylsis to be performed in a homogeneous and unrelated population.
+[BOLT-LMM](https://data.broadinstitute.org/alkesgroup/BOLT-LMM/) uses a linear mixed model (LMM) to account for both relatedness and population stratification, therefore allowing a wider range of individuals to be included in terms of relatedness and ancestry at a cost of slightly longer running time.
 
-All that is required to use this pipeline is for the user to supply a phenotype file with their phenotype of interest, a covariate file and a the script used to generate these files (see below for detailed instructions).
+PLINK allows for an analysis to be performed in a homogeneous and unrelated population.
+
+All that is required to use this pipeline is for the user to supply a phenotype file containing their phenotype of interest, a covariates file and the script used to generate these files (see below for detailed instructions).
+
+Please note: you will need to supply phenotypic data from your application to UK Biobank. Your application will also need permission to use the UK Biobank genetic data in order to use this pipeline. Therefore, on any output from this pipeline your application number will need to be given as well as citing this documentation.
 
 ### Job submission
 
 **1)** Check the [submission sheet](https://docs.google.com/spreadsheets/d/1_yZ4Xkj34-y_t1DhPHWXNeLQlx_nc0dqRH_GWufGKQc/edit#gid=837168665) to see if your phenotype of interest has already been run.  
-**2)** If not, contact Chris Raistrick (chris.raistrick@bristol.ac.uk) to be added to the GWAS project on RDSF within which he will make you a directory.   
+**2)** If not, contact IEU Data Manager (ieu-datamanagement@bristol.ac.uk) to be added to the GWAS project on RDSF within which he will make you a directory.   
 **3)** Add phenotype files, covariate file and scripts to input directory created above. We are providing standard covariate files. You need to copy these into your input directory adding any additional covariates that you would like in the analysis.  See below for more details.  
 **4)** Check permissions on the input files are set to read for all ```chmod 744 input/*```  
-**5)** Email Chris and ask for your data to be copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
-**6)** Once Chris has told you that he has moved the data (and only then!), fill in the submission sheet with one row per phenotype, using the file names that are now in your input folder. If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
+**5)** Email the IEU Data Manager and ask for your data to be copied to BC4 (as RDSF is not mounted on BlueCrystal4 we need to copy them over manually at the moment)  
+**6)** Once the IEU Data Manager has told you that they has moved the data (and only then!), fill in the submission sheet with one row per phenotype, using the file names that are now in your input folder. If filling in the sheet, most fields in green and orange are required, don't edit the final four red fields.
 
 * **Name** - Your name
 * **Location** - A unique name that matches that in the config file of the pipeline (don't worry too much about this).
